@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -25,8 +25,14 @@
         .case-map-control button[aria-pressed="true"] { color: white; background: #175443; }
         .case-map-back { display: block; border: 1px solid #84958b; }
         @media (max-width: 520px) { .case-map-control { margin-bottom: 32px !important; } }
+        .case-map-control { display: block; max-width: calc(100vw - 20px); }
+        .case-map-modes, .case-map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; }
+        .case-map-legend { padding: 5px 4px 2px; color: #172924; font: 11px/1.3 system-ui,sans-serif; }
+        .case-map-legend span { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+        .case-map-legend i { width: 10px; height: 10px; border: 1px solid #53675c; }
+        .case-map-control button:focus-visible { outline: 2px solid #95521d; outline-offset: -2px; }
         </style>
-        <title>Miasto 15-minutowe — Opole</title>
+        <title>The 15-minute city: Opole</title>
     </head>
     <body>
         <div id="map">
@@ -73,7 +79,7 @@
         }).fitBounds([[50.570948650051676,17.681656874774635],[50.78590529160128,18.129382359989012]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
-        map.attributionControl.addAttribution('Dane: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
+        map.attributionControl.addAttribution('Data: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
@@ -154,7 +160,7 @@
             return this._div;
         };
         title.update = function () {
-            this._div.innerHTML = '<h2>Miasto 15-minutowe — Opole</h2>';
+            this._div.innerHTML = '<h2>The 15-minute city: Opole</h2>';
         };
         title.addTo(map);
         var zoomControl = L.control.zoom({
@@ -224,27 +230,27 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">cnt_edukacja</th>\
+                        <th scope="row">Education</th>\
                         <td>' + (feature.properties['cnt_edukacja'] !== null ? autolinker.link(String(feature.properties['cnt_edukacja']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">cnt_zdrowie</th>\
+                        <th scope="row">Healthcare</th>\
                         <td>' + (feature.properties['cnt_zdrowie'] !== null ? autolinker.link(String(feature.properties['cnt_zdrowie']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">cnt_handel</th>\
+                        <th scope="row">Shopping</th>\
                         <td>' + (feature.properties['cnt_handel'] !== null ? autolinker.link(String(feature.properties['cnt_handel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">cnt_zielen</th>\
+                        <th scope="row">Green spaces</th>\
                         <td>' + (feature.properties['cnt_zielen'] !== null ? autolinker.link(String(feature.properties['cnt_zielen']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">cnt_transport</th>\
+                        <th scope="row">Transit</th>\
                         <td>' + (feature.properties['cnt_transport'] !== null ? autolinker.link(String(feature.properties['cnt_transport']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">index_15m</th>\
+                        <th scope="row">Accessibility score (%)</th>\
                         <td>' + (feature.properties['index_15m'] !== null ? autolinker.link(String(feature.properties['index_15m']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -359,15 +365,15 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">index_15m</th>\
+                        <th scope="row">After (%)</th>\
                         <td>' + (feature.properties['index_15m'] !== null ? autolinker.link(String(feature.properties['index_15m']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">index_15m_przed</th>\
+                        <th scope="row">Before (%)</th>\
                         <td>' + (feature.properties['index_15m_przed'] !== null ? autolinker.link(String(feature.properties['index_15m_przed']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">delta_index_15m</th>\
+                        <th scope="row">Change (pp)</th>\
                         <td>' + (feature.properties['delta_index_15m'] !== null ? autolinker.link(String(feature.properties['delta_index_15m']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -481,7 +487,7 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">cost_level</th>\
+                        <th scope="row">Travel distance (m)</th>\
                         <td>' + (feature.properties['cost_level'] !== null ? autolinker.link(String(feature.properties['cost_level']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -603,23 +609,8 @@
         });
         bounds_group.addLayer(layer_pustynie_uslugowe_kde_4);
         function pop_proponowane_nowe_poi_5(feature, layer) {
-            layer.on({
-                mouseout: function(e) {
-                    for (var i in e.target._eventParents) {
-                        if (typeof e.target._eventParents[i].resetStyle === 'function') {
-                            e.target._eventParents[i].resetStyle(e.target);
-                        }
-                    }
-                },
-                mouseover: highlightFeature,
-            });
-            var popupContent = '<table>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
+            var names = {0: 'Grudzice', 1: 'Świerkle', 2: 'Wrzoski'};
+            layer.bindPopup('Proposed service centre · ' + names[feature.properties.CLUSTER_ID]);
         }
 
         function style_proponowane_nowe_poi_5_0() {
@@ -672,11 +663,11 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <th scope="row">name</th>\
+                        <th scope="row">Name</th>\
                         <td>' + (feature.properties['name'] !== null ? autolinker.link(String(feature.properties['name']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <th scope="row">kategoria</th>\
+                        <th scope="row">Category</th>\
                         <td>' + (feature.properties['kategoria'] !== null ? autolinker.link(String(feature.properties['kategoria']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
@@ -791,13 +782,11 @@
         });
         bounds_group.addLayer(layer_poi_skonsolidowane_6);
         var overlaysTree = [
-            {label: 'poi_skonsolidowane<br /><table><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Edukacja0.png" /></td><td>Edukacja</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Zdrowie1.png" /></td><td>Zdrowie</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Handel2.png" /></td><td>Handel</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Zielen3.png" /></td><td>Zielen</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Transport4.png" /></td><td>Transport</td></tr></table>', layer: layer_poi_skonsolidowane_6},
-            {label: '<img src="legend/proponowane_nowe_poi_5.png" /> proponowane_nowe_poi', layer: layer_proponowane_nowe_poi_5},
-            {label: '<img src="legend/pustynie_uslugowe_kde_4.png" /> pustynie_uslugowe_kde', layer: layer_pustynie_uslugowe_kde_4},
-            {label: 'izochrony_zdrowie<br /><table><tr><td style="text-align: center;"><img src="legend/izochrony_zdrowie_3_5min0.png" /></td><td>5 min</td></tr><tr><td style="text-align: center;"><img src="legend/izochrony_zdrowie_3_10min1.png" /></td><td>10 min</td></tr><tr><td style="text-align: center;"><img src="legend/izochrony_zdrowie_3_15min2.png" /></td><td>15 min</td></tr></table>', layer: layer_izochrony_zdrowie_3},
-            {label: 'siatka_analiza_15m_post_inwestycja<br /><table><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_post_inwestycja_2_Spadek0.png" /></td><td>Spadek</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_post_inwestycja_2_Bezzmian1.png" /></td><td>Bez zmian</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_post_inwestycja_2_010pp2.png" /></td><td>0–10 pp</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_post_inwestycja_2_1030pp3.png" /></td><td>10–30 pp</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_post_inwestycja_2_Ponad30pp4.png" /></td><td>Ponad 30 pp</td></tr></table>', layer: layer_siatka_analiza_15m_post_inwestycja_2},
-            {label: 'siatka_analiza_15m<br /><table><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_1_0200.png" /></td><td>0–20</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_1_20401.png" /></td><td>20–40</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_1_40602.png" /></td><td>40–60</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_1_60803.png" /></td><td>60–80</td></tr><tr><td style="text-align: center;"><img src="legend/siatka_analiza_15m_1_801004.png" /></td><td>80–100</td></tr></table>', layer: layer_siatka_analiza_15m_1},
-            {label: '<img src="legend/granica_miasta_0.png" /> granica_miasta', layer: layer_granica_miasta_0},]
+            {label: 'Existing services<br /><table><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Edukacja0.png" /></td><td>Education</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Zdrowie1.png" /></td><td>Healthcare</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Handel2.png" /></td><td>Shopping</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Zielen3.png" /></td><td>Green spaces</td></tr><tr><td style="text-align: center;"><img src="legend/poi_skonsolidowane_6_Transport4.png" /></td><td>Transit</td></tr></table>', layer: layer_poi_skonsolidowane_6},
+            {label: '<img src="legend/proponowane_nowe_poi_5.png" /> Proposed sites', layer: layer_proponowane_nowe_poi_5},
+            {label: '<img src="legend/pustynie_uslugowe_kde_4.png" /> Low-access clusters', layer: layer_pustynie_uslugowe_kde_4},
+            {label: 'Walking catchments for healthcare<br /><table><tr><td style="text-align: center;"><img src="legend/izochrony_zdrowie_3_5min0.png" /></td><td>5 min</td></tr><tr><td style="text-align: center;"><img src="legend/izochrony_zdrowie_3_10min1.png" /></td><td>10 min</td></tr><tr><td style="text-align: center;"><img src="legend/izochrony_zdrowie_3_15min2.png" /></td><td>15 min</td></tr></table>', layer: layer_izochrony_zdrowie_3},
+            {label: '<img src="legend/granica_miasta_0.png" /> City boundary', layer: layer_granica_miasta_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
             //namedToggle: true,
             //selectorBack: false,
@@ -863,7 +852,7 @@
             layer: layer_poi_skonsolidowane_6,
             initial: false,
             hideMarkerOnCollapse: true,
-            propertyName: 'name'}));
+            propertyName: 'name', textPlaceholder: 'Find a service'}));
         if (typeof url === 'undefined') {
             document.getElementsByClassName('search-button')[0].className += ' fa fa-binoculars';
         } else {

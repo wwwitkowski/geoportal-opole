@@ -1,71 +1,80 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jak powstał geoportal dostępności usług w Opolu. Analiza QGIS, interaktywna mapa i symulacja trzech inwestycji.">
-  <title>Opole w 15 minut | Studium projektu</title>
+  <meta name="description" content="A QGIS case study of access to everyday services in Opole, with an interactive map and three proposed service centres.">
+  <title>Opole in 15 Minutes | GIS Case Study</title>
   <link rel="stylesheet" href="case-assets/case.css">
   <script src="case-assets/case.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <a class="skip" href="#content">Skip to content</a>
   <header class="mast wrap">
-    <a class="brand" href="./">Opole w 15 minut</a>
-    <nav aria-label="Spis treści"><a href="#demo">Mapa</a><a href="#metoda">Metoda</a><a href="#wyniki">Wyniki</a></nav>
+    <a class="brand" href="./">Opole in 15 Minutes</a>
+    <nav aria-label="On this page"><a href="#demo">Map</a><a href="#method">Method</a><a href="#results">Results</a></nav>
   </header>
-  <main id="tresc" class="wrap">
-    <section class="intro" aria-labelledby="tytul">
+  <main id="content" class="wrap">
+    <section class="intro" aria-labelledby="title">
       <div>
-        <p class="label">Studium projektu GIS / Wiktor Witkowski</p>
-        <h1 id="tytul">Opole w<br>15 minut</h1>
+        <p class="label">GIS case study / Wiktor Witkowski</p>
+        <h1 id="title">Opole in<br>15 minutes</h1>
       </div>
       <div class="summary">
-        <p>Jak blisko codziennych usług jest z różnych części Opola? Podzieliłem miasto na siatkę i sprawdziłem dostęp do pięciu grup usług. Na mapie można też zobaczyć, co zmieniłyby trzy nowe centra na obrzeżach.</p>
-        <a class="button primary" href="#demo">Sprawdź na mapie <span aria-hidden="true">↓</span></a>
+        <p>How far are everyday services from different parts of Opole? I mapped access to five types of services and tested how three new centres could improve access on the outskirts.</p>
+        <a class="button primary" href="mapa.html" id="open-fullscreen">Explore the map in fullscreen <span aria-hidden="true">↗</span></a>
       </div>
     </section>
     <section id="demo" aria-labelledby="demo-title">
       <div class="viewer" id="viewer">
         <div class="viewer-bar">
-          <h2 id="demo-title">Interaktywna mapa</h2>
+          <h2 id="demo-title">Interactive map</h2>
           <div class="actions">
-            <button type="button" id="expand" hidden>Powiększ mapę</button>
-            <a href="mapa.html">Otwórz samą mapę ↗</a>
+            <button type="button" id="expand" hidden>Fullscreen</button>
+            <a href="mapa.html">Open map only ↗</a>
           </div>
         </div>
-        <iframe src="mapa.html?embed=1" title="Interaktywna mapa dostępności usług w Opolu" id="map-frame"></iframe>
+        <iframe src="mapa.html?embed=1" title="Interactive map of access to everyday services in Opole" id="map-frame"></iframe>
       </div>
-      <p class="caption">Przełącz „Przed inwestycją” i „Zmiana po inwestycji”. Kliknij pole siatki, żeby zobaczyć jego wynik.</p>
+      <p class="caption">Before and After use the same colours across the whole city. Change shows the gain in percentage points. Select a hexagon to see its score.</p>
     </section>
-    <dl class="metrics" aria-label="Wyniki w skrócie">
-      <div><dt>Pola siatki</dt><dd>2 995</dd></div>
-      <div><dt>Wynik co najmniej 60% przed inwestycją</dt><dd>36,0%</dd></div>
-      <div><dt>Pola z poprawą po inwestycji</dt><dd>168</dd></div>
+    <dl class="metrics" aria-label="Key results">
+      <div><dt>Hexagons across Opole</dt><dd>2,995</dd></div>
+      <div><dt>Cells scoring at least 60% before investment</dt><dd>36.0%</dd></div>
+      <div><dt>Cells with a higher score after investment</dt><dd>168</dd></div>
     </dl>
-    <section id="metoda" class="section">
-      <div class="section-title"><p class="label">Metoda</p><h2>Od punktów usług do mapy zmian</h2></div>
-      <ol class="steps">
-        <li><div><h3>Dane i GeoPackage</h3><p>Zebrałem granicę Opola i punkty usług z OpenStreetMap. Dane przyciąłem do miasta, uporządkowałem i zapisałem w GeoPackage w układzie EPSG:2180. W bazie jest 1 100 punktów z pięciu grup: edukacja, zdrowie, handel, zieleń i transport.</p></div></li>
-        <li><div><h3>Model w QGIS</h3><p>Siatkę heksagonów o odstępie 250 m przyciąłem do granicy miasta. Z centroidu każdego pola wyznaczyłem bufor 1 km. Obecność choć jednej usługi z danej kategorii dawała jej pełną wagę, a suma wag po przeliczeniu na procent dała wskaźnik dostępności. Model Processing pozwala powtórzyć obliczenia dla innych danych.</p><details><summary>Wzór i wagi kategorii</summary><p class="formula"><code>I15m = (3E + 3Z + 2H + 2R + T) / 11 × 100%</code></p><p>E to edukacja, Z zdrowie, H handel, R zieleń i rekreacja, T transport. Każda zmienna ma wartość 1 przy co najmniej jednej usłudze w buforze i 0 w przeciwnym przypadku.</p></details></div></li>
-        <li><div><h3>Plansza, atlas i WebGIS</h3><p>Przygotowałem planszę miasta oraz atlas 29 dzielnic z kadrem dopasowanym do każdej z nich. Eksport qgis2web zamienia warstwy projektu w dane odczytywane przez Leaflet. Przeglądarka korzysta z lokalnych plików, więc mapa działa bez serwera GIS.</p></div></li>
-        <li><div><h3>Dojście piesze i nowe lokalizacje</h3><p>Porównałem bufory 1 km z izochronami dojścia do usług zdrowotnych. Bufory obejmowały o 8,0% większą powierzchnię. Do wskazania skupisk niskiej dostępności użyłem analizy gęstości, a środki trzech klastrów K-średnich posłużyły jako punkty odniesienia dla lokalizacji na obrzeżach.</p></div></li>
-        <li><div><h3>Symulacja i porównanie</h3><p>Dodałem trzy centra, każde z pięcioma kategoriami usług, i ponownie przeliczyłem wskaźnik. Połączyłem wyniki przed i po po identyfikatorze heksagonu. Zapytania SQL grupują wyniki według dzielnicy, licząc m.in. średnią, medianę, odchylenie i udział pól z niską dostępnością.</p></div></li>
+    <section id="method" class="method">
+      <p class="label">Method</p>
+      <h2>From service locations to a citywide score</h2>
+      <p class="caption">Select a stage to see its QGIS output.</p>
+      <ol class="pipeline">
+        <li><a href="#stage-data" data-step>01 <strong>Prepare data</strong><small>OpenStreetMap → GeoPackage</small></a></li>
+        <li><a href="#stage-score" data-step>02 <strong>Score each cell</strong><small>250 m grid + 1 km buffers</small></a></li>
+        <li><a href="#stage-map" data-step>03 <strong>Map the scores</strong><small>QGIS atlas + Leaflet export</small></a></li>
+        <li><a href="#stage-sites" data-step>04 <strong>Choose sites</strong><small>Walking routes + clusters</small></a></li>
+        <li><a href="#stage-compare" data-step>05 <strong>Compare scenarios</strong><small>Join by cell ID + SQL</small></a></li>
       </ol>
+      <div class="evidence">
+        <details id="stage-data"><summary>01 · Prepare data</summary><p>Clip the city and service layers to Opole, clean the records and store the results in EPSG:2180. The final GeoPackage contains 1,100 existing services.</p><figure><a href="case-assets/data.webp"><img src="case-assets/data.webp" loading="lazy" alt="QGIS styling controls for the Opole accessibility grid"></a><figcaption>QGIS styling for the accessibility grid.</figcaption></figure></details>
+        <details id="stage-score"><summary>02 · Score each 250 m cell</summary><p>Count services in a 1 km buffer around each cell centre. A category contributes its full weight when the buffer contains at least one service.</p><dl class="weights"><div><dt>Education</dt><dd>3</dd></div><div><dt>Healthcare</dt><dd>3</dd></div><div><dt>Shopping</dt><dd>2</dd></div><div><dt>Green spaces</dt><dd>2</dd></div><div><dt>Transit</dt><dd>1</dd></div></dl><p>Divide the sum of the weights present by 11 and multiply by 100.</p><figure><a href="case-assets/model.webp"><img src="case-assets/model.webp" loading="lazy" alt="QGIS attribute table with service counts and accessibility scores"></a><figcaption>Service counts and scores in the QGIS attribute table.</figcaption></figure></details>
+        <details id="stage-map"><summary>03 · Map the scores</summary><p>Apply five score bands, build an atlas of 29 districts and export the final layers with qgis2web. Leaflet reads the export directly in the browser.</p><figure><a href="case-assets/atlas.webp"><img src="case-assets/atlas.webp" loading="lazy" alt="A district page from the QGIS atlas"></a><figcaption>Atlas layout with a map extent and legend that adapt to each district.</figcaption></figure></details>
+        <details id="stage-sites"><summary>04 · Choose three sites</summary><p>Compare 1 km buffers with walking catchments for healthcare. The buffers cover 8.0% more area. Group the low-scoring cells into three clusters, then shift the proposed sites towards underserved parts of Grudzice, Wrzoski and Świerkle.</p><figure><a href="case-assets/sites.webp"><img src="case-assets/sites.webp" loading="lazy" alt="QGIS map showing the three proposed service centres on the edge of Opole"></a><figcaption>Proposed sites shown as red squares over areas of low accessibility.</figcaption></figure></details>
+        <details id="stage-compare"><summary>05 · Compare scenarios</summary><p>Add all five service categories at each proposed centre and score the same grid again. Join results by cell ID to map the change. Use SQL to summarise scores and the share of low-access cells by district.</p><figure><a href="case-assets/change.webp"><img src="case-assets/change.webp" loading="lazy" alt="QGIS comparison map showing gains around the three proposed service centres"></a><figcaption>The change map highlights gains in percentage points.</figcaption></figure></details>
+      </div>
     </section>
-    <section id="wyniki" class="section">
-      <div class="section-title"><p class="label">Wyniki</p><h2>Najwięcej do zyskania mają obrzeża</h2></div>
+    <section id="results" class="section">
+      <div class="section-title"><p class="label">Results</p><h2>What three centres could change</h2></div>
       <div class="results">
-        <p class="result-number">50,7% <span aria-hidden="true">→</span><span class="sr"> do </span> 55,4%</p>
-        <p>Tak zmienia się średni wynik po dodaniu centrów w Grudzicach, Wrzoskach i Świerklach. Liczba pól z wynikiem do 35% spada z 1 387 do 1 219.</p>
-        <p>Wskaźnik używa odległości w linii prostej. Izochrony dla zdrowia pokazują, jak sieć ulic zmienia zasięg dojścia. Wzrost obrazuje wariant symulacji na tej samej siatce.</p>
+        <p class="result-number">50.7% <span aria-hidden="true">→</span><span class="sr"> to </span> 55.4%</p>
+        <p>The mean score rises by 4.6 percentage points. The number of hexagons scoring 35% or less falls from 1,387 to 1,219.</p>
+        <p>The citywide score uses straight-line distance. The separate healthcare catchments account for the street network.</p>
       </div>
       <div class="charts">
-        <figure><a href="case-assets/histogram.png"><img src="case-assets/histogram.png" loading="lazy" alt="Histogram wyników dostępności przed inwestycją"></a><figcaption>Rozkład wskaźnika przed inwestycją</figcaption></figure>
-        <figure><a href="case-assets/dzielnice.png"><img src="case-assets/dzielnice.png" loading="lazy" alt="Wykres średniej dostępności w dzielnicach Opola"></a><figcaption>Średni wynik według dzielnicy</figcaption></figure>
+        <figure><a href="case-assets/histogram.png"><img src="case-assets/histogram.png" loading="lazy" alt="Histogram of accessibility scores before investment"></a><figcaption>Score distribution before investment</figcaption></figure>
+        <figure><a href="case-assets/dzielnice.png"><img src="case-assets/dzielnice.png" loading="lazy" alt="District mean scores on two aligned scales from zero to one hundred percent"></a><figcaption>Mean score by district · shared 0–100% scale</figcaption></figure>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><span>Wiktor Witkowski · QGIS / GeoPackage / SQL / Leaflet</span><a href="https://www.openstreetmap.org/copyright">Dane mapy © OpenStreetMap contributors</a></footer>
+  <footer class="wrap footer"><span>Wiktor Witkowski · QGIS / GeoPackage / SQL / Leaflet</span><a href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors</a></footer>
 </body>
 </html>

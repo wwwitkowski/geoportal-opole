@@ -16,6 +16,6 @@ Strona jest statyczna. Jako źródło publikacji wybierz gałąź `main` i katal
 
 Dane o usługach i sieci drogowej pochodzą z [OpenStreetMap](https://www.openstreetmap.org/copyright) i są udostępniane na licencji [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Warstwy mapy są w katalogu `data/`. Mapę przygotowano w QGIS i wyeksportowano przez qgis2web na bazie Leaflet. Dołączone biblioteki zachowują własne licencje.
 
-## Studium projektu
+## Portfolio case study
 
-`index.html` zawiera opis pięciu etapów analizy i osadzoną mapę. Widok samego geoportalu jest dostępny w `mapa.html`. Oba widoki używają tego samego zestawu danych i działają bez kompilacji.
+The home page includes the analysis workflow, QGIS screenshots, results and an embedded demo. Open `mapa.html` for the standalone map. Before and After share the same 0–100% colour scale. Change shows gains in percentage points.
