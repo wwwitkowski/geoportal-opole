@@ -1,21 +1,37 @@
 # Geoportal Opole
 
-Mapa dostępności codziennych usług w koncepcji miasta 15-minutowego. Pokazuje wyniki dla siatki 250 m, obszary o niskiej dostępności i trzy proponowane lokalizacje usług w Grudzicach, Wrzoskach i Świerklach.
+A QGIS project that maps access to everyday services in Opole, Poland. The site includes a case study and an interactive map with three views: before investment, after investment, and the change in score.
 
-W symulacji średni wskaźnik wzrósł z 50,7% do 55,4%. Poprawa objęła 168 pól siatki.
+## Analysis
 
-## Uruchomienie lokalne
+- Cleaned 1,100 OpenStreetMap service points and stored them in a GeoPackage in EPSG:2180.
+- Scored 2,995 hexagons on a 250 m grid. Each score uses a 1 km straight-line buffer and weights five service categories: education, healthcare, shopping, green space, and transit.
+- Compared healthcare buffers with walking catchments, then used low-access clusters to guide the choice of three sites for new service centres.
+- Recalculated the scores with the proposed sites and summarised the baseline by district in SQL.
 
-Otwórz `index.html` w przeglądarce. Możesz też uruchomić `python3 -m http.server 8000 --bind 127.0.0.1` w katalogu repozytorium i wejść na `http://127.0.0.1:8000/`.
+The simulation raises the mean accessibility score from **50.7% to 55.4%**. Scores improve in **168 hexagons**.
 
-## GitHub Pages
+## Run locally
 
-Strona jest statyczna. Jako źródło publikacji wybierz gałąź `main` i katalog główny `/ (root)`. Plik `.nojekyll` pozwala opublikować pliki w ich obecnej strukturze. Wszystkie foldery z zasobami muszą pozostać obok `index.html`.
+From the repository root:
 
-## Dane i narzędzia
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-Dane o usługach i sieci drogowej pochodzą z [OpenStreetMap](https://www.openstreetmap.org/copyright) i są udostępniane na licencji [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Warstwy mapy są w katalogu `data/`. Mapę przygotowano w QGIS i wyeksportowano przez qgis2web na bazie Leaflet. Dołączone biblioteki zachowują własne licencje.
+Open [localhost:8000](http://127.0.0.1:8000/). The site uses the qgis2web export, Leaflet, and plain HTML, CSS, and JavaScript. It needs no build step.
 
-## Portfolio case study
+## Repository layout
 
-The home page includes the analysis workflow, QGIS screenshots, results and an embedded demo. Open `mapa.html` for the standalone map. Before and After share the same 0–100% colour scale. Change shows gains in percentage points.
+| Path | Contents |
+| --- | --- |
+| [`index.html`](index.html) | Case study with an embedded map and QGIS screenshots |
+| [`mapa.html`](mapa.html) | Standalone interactive map |
+| [`data/`](data/) | Web layers exported from QGIS |
+| [`case-assets/`](case-assets/) | Charts, screenshots, and case study controls |
+
+For GitHub Pages, use `main` and `/ (root)` as the publishing source. The repository includes `.nojekyll`.
+
+## Data
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
