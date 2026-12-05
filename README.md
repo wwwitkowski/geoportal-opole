@@ -2,6 +2,13 @@
 
 A QGIS project that maps access to everyday services in Opole, Poland. The site includes a case study and an interactive map with three views: before investment, after investment, and the change in score.
 
+- [Case study and interactive demo](https://wwwitkowski.github.io/geoportal-opole/)
+- [Standalone map](https://wwwitkowski.github.io/geoportal-opole/mapa.html)
+
+## Map preview
+
+[![Accessibility scores after the proposed investments, with three service centres marked in red](case-assets/final-map.png)](https://wwwitkowski.github.io/geoportal-opole/mapa.html)
+
 ## Analysis
 
 - Cleaned 1,100 OpenStreetMap service points and stored them in a GeoPackage in EPSG:2180.
@@ -30,7 +37,9 @@ Open [localhost:8000](http://127.0.0.1:8000/). The site uses the qgis2web export
 | [`data/`](data/) | Web layers exported from QGIS |
 | [`case-assets/`](case-assets/) | Charts, screenshots, and case study controls |
 
-For GitHub Pages, use `main` and `/ (root)` as the publishing source. The repository includes `.nojekyll`.
+## GitHub Pages
+
+GitHub Pages serves the root of `main`. The `.nojekyll` file keeps the static export as-is.
 
 ## Data
 
