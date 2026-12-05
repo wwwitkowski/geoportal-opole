@@ -68,6 +68,7 @@
         }).fitBounds([[50.570948650051676,17.681656874774635],[50.78590529160128,18.129382359989012]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
+        map.attributionControl.addAttribution('Dane: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
         // remove popup's row if "visible-with-data"
         function removeEmptyRowsFromPopupContent(content, feature) {
