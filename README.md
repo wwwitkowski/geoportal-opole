@@ -44,3 +44,7 @@ GitHub Pages serves the root of `main`. The `.nojekyll` file keeps the static ex
 ## Data
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## License
+
+Original case study code is covered by the [MIT license](LICENSE). See [NOTICE.md](NOTICE.md) for the scope, upstream software and map data licenses.
